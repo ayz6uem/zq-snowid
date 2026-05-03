@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: zq-snowid
+  
+  datasource:
+    url: jdbc:h2:mem:snowiddb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: 
+  
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.H2Dialect
+
+server:
+  port: 8080
+
+snowid:
+  clock-backward-policy: WAIT
+  max-wait-time-ms: 1000
+  max-clock-backward-threshold-ms: 100
+  default-timestamp-bits: 41
+  default-worker-id-bits: 10
+  default-sequence-bits: 12
+  epoch: 1577808000000
